@@ -98,6 +98,32 @@ The banded strategy makes 299 entries and holds each for 3.7 sessions on average
 - **Execution.** Fills at the next open and close are assumed, and market impact and capacity are not assessed.
 - **Inferred signal.** Pressure comes from simulated portfolio rules, so it may differ from real institutional rebalancing.
 
+## Repository structure
+
+```
+R/
+├── main.R       Runs everything: data download, strategy and variants, bootstrap, forecasting models
+├── signals.R    Drift, calendar and threshold signals, virtual books, calendar masks
+├── strategy.R   Strategy weight, costed ledgers, metrics, variants A–E, block bootstrap
+├── models.R     The 5 forecasting models (fit_predict)
+└── features.R   Full feature matrix builder (build_features)
+```
+
+## Running the project
+
+You need R and an internet connection (the data comes from Yahoo Finance). Install the packages once:
+
+```r
+install.packages(c("tidyverse", "quantmod", "glmnet", "xgboost",
+                   "PerformanceAnalytics", "zoo"))
+```
+
+Then, from the repo root:
+
+```r
+source("R/main.R")
+```
+
 ## Tech stack
 
 R in RStudio, with:
@@ -108,15 +134,6 @@ R in RStudio, with:
 - `xgboost` for boosted trees
 - `PerformanceAnalytics` for Sharpe ratios and backtest statistics
 - `ggplot2` for charts
-
-## Running the project
-
-```r
-install.packages(c("tidyverse", "quantmod", "glmnet", "xgboost",
-                   "PerformanceAnalytics"))
-```
-
-[Add the run order for the scripts, e.g. `source("01_data.R")`.]
 
 ## Author
 
