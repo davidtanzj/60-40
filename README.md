@@ -109,10 +109,6 @@ R in RStudio, with:
 - `PerformanceAnalytics` for Sharpe ratios and backtest statistics
 - `ggplot2` for charts
 
-## Repository structure
-
-[Fill in once the code is uploaded: script names, run order, and output folders.]
-
 ## Running the project
 
 ```r
